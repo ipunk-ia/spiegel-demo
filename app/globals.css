@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0A0805;
+  --color-surface: #16130f;
+  --color-surface-container-lowest: #100e0a;
+  --color-surface-container-low: #1e1b17;
+  --color-surface-container: #221f1b;
+  --color-surface-container-high: #2d2a25;
+  --color-surface-container-highest: #38342f;
+  --color-on-surface: #e8e1da;
+  --color-on-surface-variant: #d9c2b6;
+  --color-outline: #a18d82;
+  --color-outline-variant: #53433b;
+  --color-primary: #ffb68a;
+  --color-on-primary: #522300;
+  --color-primary-container: #8b4a1c;
+  --color-on-primary-container: #ffc8a8;
+  --color-inverse-primary: #8f4d1f;
+
+  --font-serif: var(--font-eb-garamond);
+  --font-sans: var(--font-dm-sans);
+
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+}
+
+/* Grain Overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar:horizontal {
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface-container-lowest);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-outline-variant);
+  border-radius: 4px;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.form-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-outline);
+  color: var(--color-on-surface);
+  border-radius: 0;
+  box-shadow: none !important;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  width: 100%;
+}
+.form-input:focus {
+  outline: none;
+  border-bottom-color: var(--color-primary-container);
+  box-shadow: 0 1px 0 0 var(--color-primary-container) !important;
+}
+
+/* Auto-fill fixes for dark mode */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active{
+  -webkit-box-shadow: 0 0 0 30px var(--color-surface-container) inset !important;
+  -webkit-text-fill-color: var(--color-on-surface) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23a18d82' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+.card-arch {
+    border-top-left-radius: 100px;
+    border-top-right-radius: 100px;
+}
+
+.hero-gradient {
+    background: linear-gradient(to bottom, rgba(10, 8, 5, 0.2) 0%, rgba(10, 8, 5, 1) 100%);
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Spiegel All-Day Bar & Dining",
+  "description": "A sophisticated, heritage-forward landing page for Spiegel All-Day Bar & Dining in Kota Lama Semarang, featuring a dark, moody European bistro aesthetic with smooth animations and an elegant reservation system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
